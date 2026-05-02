@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  trees     FamilyTree[]
+}
+
+model FamilyTree {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  members       FamilyMember[]
+  relationships Relationship[]
+}
+
+model FamilyMember {
+  id            String   @id @default(cuid())
+  treeId        String
+  tree          FamilyTree @relation(fields: [treeId], references: [id], onDelete: Cascade)
+  
+  firstName     String
+  lastName      String
+  gender        String?  // 'M', 'F', 'OTHER'
+  dob           DateTime?
+  dod           DateTime?
+  causeOfDeath  String?
+  birthplace    String?
+  occupation    String?
+  bio           String?
+  socialLinks   String?  // JSON string
+  imageUrl      String?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relationships where this member is the source or target
+  sourceRelationships Relationship[] @relation("SourceMember")
+  targetRelationships Relationship[] @relation("TargetMember")
+}
+
+model Relationship {
+  id          String   @id @default(cuid())
+  treeId      String
+  tree        FamilyTree @relation(fields: [treeId], references: [id], onDelete: Cascade)
+  
+  fromId      String
+  fromMember  FamilyMember @relation("SourceMember", fields: [fromId], references: [id], onDelete: Cascade)
+  
+  toId        String
+  toMember    FamilyMember @relation("TargetMember", fields: [toId], references: [id], onDelete: Cascade)
+  
+  type        String   // 'PARENT', 'SPOUSE'
+
+  createdAt   DateTime @default(now())
+
+  @@unique([fromId, toId, type])
+}

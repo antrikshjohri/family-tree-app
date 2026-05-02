@@ -1,0 +1,11 @@
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
+async function test() {
+  try {
+    const user = await prisma.user.findFirst();
+    console.log("Success! Users found or zero:", user);
+  } catch (e) {
+    console.error(e);
+  }
+}
+test();

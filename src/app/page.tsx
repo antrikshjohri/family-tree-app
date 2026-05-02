@@ -1,66 +1,74 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { ArrowRight, BookOpen, Users, Globe } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div style={{ display: "flex", flexDirection: "column", gap: "6rem", paddingBottom: "4rem" }}>
+      {/* Hero Section */}
+      <section style={{ 
+        position: "relative", 
+        padding: "8rem 0", 
+        textAlign: "center",
+        overflow: "hidden"
+      }}>
+        {/* Decorative Background Elements */}
+        <div style={{
+          position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)",
+          width: "800px", height: "800px", borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(203,163,101,0.1) 0%, rgba(22,20,18,0) 70%)",
+          zIndex: -1
+        }}></div>
+
+        <div className="container animate-fade-in">
+          <h1 style={{ fontSize: "4.5rem", maxWidth: "900px", margin: "0 auto 1.5rem" }}>
+            Preserve Your Legacy For <span style={{ color: "var(--accent-gold)", fontStyle: "italic" }}>Generations</span>
+          </h1>
+          <p style={{ fontSize: "1.25rem", color: "var(--text-muted)", maxWidth: "600px", margin: "0 auto 3rem" }}>
+            Create detailed family trees, document rich life stories, and order physical heirloom books so your ancestors live on forever.
           </p>
+          <div style={{ display: "flex", gap: "1.5rem", justifyContent: "center" }}>
+            <Link href="/register" className="btn btn-primary" style={{ fontSize: "1.1rem", padding: "1rem 2rem" }}>
+              Start Your Family Tree <ArrowRight size={20} />
+            </Link>
+            <Link href="/about" className="btn btn-secondary" style={{ fontSize: "1.1rem", padding: "1rem 2rem" }}>
+              View Example
+            </Link>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Features Section */}
+      <section className="container">
+        <h2 style={{ fontSize: "2.5rem", textAlign: "center", marginBottom: "4rem" }}>Features that Honor Your Heritage</h2>
+        
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem" }}>
+          
+          <div className="glass-panel" style={{ padding: "2.5rem", textAlign: "center" }}>
+            <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: "rgba(203,163,101,0.1)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.5rem", color: "var(--accent-gold)" }}>
+              <Users size={32} />
+            </div>
+            <h3 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Interactive Family Tree</h3>
+            <p style={{ color: "var(--text-muted)" }}>Visually map out your ancestry with our intuitive drag-and-drop builder. Add infinite generations and connections.</p>
+          </div>
+
+          <div className="glass-panel" style={{ padding: "2.5rem", textAlign: "center" }}>
+            <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: "rgba(203,163,101,0.1)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.5rem", color: "var(--accent-gold)" }}>
+              <Globe size={32} />
+            </div>
+            <h3 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Rich Member Profiles</h3>
+            <p style={{ color: "var(--text-muted)" }}>Record birthplaces, occupations, causes of death, and full biographies. Link social media so their digital footprint is preserved.</p>
+          </div>
+
+          <div className="glass-panel" style={{ padding: "2.5rem", textAlign: "center" }}>
+            <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: "rgba(203,163,101,0.1)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.5rem", color: "var(--accent-gold)" }}>
+              <BookOpen size={32} />
+            </div>
+            <h3 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>Physical Heirloom Books</h3>
+            <p style={{ color: "var(--text-muted)" }}>Order beautifully bound physical copies of your family tree and profiles to pass down through your family.</p>
+          </div>
+
         </div>
-      </main>
+      </section>
     </div>
   );
 }
